@@ -1,10 +1,16 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const navigate = useNavigate();
     const formsubmit = (e) => {
         e.preventDefault();
         console.log({email,password});
+        alert("Login Successful");
+        navigate("/dashboard", {
+            state: { email }
+        });
     };
     return (
         <div>
