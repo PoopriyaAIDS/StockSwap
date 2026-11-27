@@ -1,18 +1,18 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/login";
 import Register from "./pages/register";
-import Dashboard from "./pages/dashboard";
-import AdminLogin from "./pages/adminLogin";
-import AdminDashboard from "./pages/adminDashboard";
-import Profile from "./pages/profile";
-import Marketplace from "./pages/marketplace";
-import ProductDetails from "./pages/productDetails";
-import AddProduct from "./pages/addproducts";
-import MyProducts from "./pages/myproducts";
-import PurchaseRequests from "./pages/purchaserequests";
-import MyOrders from "./pages/myorder";
-import OrderTracking from "./pages/ordertracking";
-import Notifications from "./pages/notifications";
+import Dashboard from "./pages/user/dashboard";
+import AdminLogin from "./pages/admin/adminLogin";
+import AdminDashboard from "./pages/admin/adminDashboard";
+import Profile from "./pages/user/profile";
+import Marketplace from "./pages/user/marketplace";
+import ProductDetails from "./pages/user/productDetails";
+import AddProduct from "./pages/user/addproducts";
+import MyProducts from "./pages/user/myproducts";
+import PurchaseRequests from "./pages/user/purchaserequests";
+import MyOrders from "./pages/user/myorder";
+import OrderTracking from "./pages/user/ordertracking";
+import Notifications from "./pages/user/notifications";
 import Home from "./pages/Home";
 function App() {
     return (
@@ -26,7 +26,7 @@ function App() {
                 <Route path="/admin/dashboard" element={<AdminDashboard />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/marketplace" element={<Marketplace />} />
-                <Route path="/product/:id" element={<ProductDetails />} />
+                <Route path="/product" element={<ProductDetails />} />
                 <Route path="/add-product" element={<AddProduct />} />
                 <Route path="/my-products" element={<MyProducts />} />
                 <Route path="/requests" element={<PurchaseRequests />} />

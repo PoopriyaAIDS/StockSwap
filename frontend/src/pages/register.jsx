@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema } from "../components/FormSchema/registerschema";
 import { useNavigate } from "react-router-dom";
-
+import "../App.css";
 function Register() {
     const navigate = useNavigate();
     const {
@@ -16,7 +16,9 @@ function Register() {
     function onSubmit(data) {
         console.log(data);
         alert("Registration Successful!");
-        navigate("/login");
+        navigate("/login", {
+            state:data
+        });
     }
     return (
         <div>

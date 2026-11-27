@@ -1,17 +1,27 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
+import "../App.css";
 function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
+    const location = useLocation()
     const formsubmit = (e) => {
         e.preventDefault();
-        console.log({email,password});
-        alert("Login Successful");
-        navigate("/dashboard", {
-            state: { email }
+        const registerdata = location.state;
+        console.log("Login Data:", {email, password});
+        console.log("register data:", registerdata);
+        if(registerdata && email === registerdata.email && password === registerdata.password){
+            console.log("Login Successful");
+            navigate("/dashboard", {
+                state: { email }
         });
-    };
+    } else {
+        console.log("Invalid details");
+        alert("Invalid Email or Password");
+    }
+};
+        
     return (
         <div>
             <form onSubmit={formsubmit}>
