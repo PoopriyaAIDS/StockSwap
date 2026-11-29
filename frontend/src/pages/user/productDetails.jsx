@@ -1,10 +1,13 @@
+import { useNavigate } from "react-router-dom";
+
 function ProductDetails() {
+    const navigate = useNavigate;
     return(
         <>
          <div>Product Details</div>
-         <button onClick={() => Navigate("/marketplace")}>Back to Marketplace</button>
+         <button onClick={() => navigate("/marketplace")}>Back to Marketplace</button>
          <br ></br>
-         <button onClick={() => Navigate("/requests")}>Purchase Request</button>
+         <button onClick={() => navigate("/requests")}>Purchase Request</button>
 
          </>
     );

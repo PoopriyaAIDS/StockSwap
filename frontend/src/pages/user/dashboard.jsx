@@ -1,15 +1,23 @@
-import { useLocation } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import API from "../../components/api";
 function Dashboard() {
     const navigate = useNavigate();
     const location = useLocation();
+    const[userData, setUserdata] = useState("");
     const data = location.state;
+    useEffect(() => {
+      setUserdata(data);
+      console.log(userData);
+    },[])
+    const checkendpoint = async () => {
+      const response = await API.get("/api/get");
+      console.log(response.data);
+    }
     function handleLogout() {
         alert("Logged out successfully");
         navigate("/login");
     }
-    
-
     return( 
        <div>
           <h1>Business Dashboard</h1>
@@ -30,6 +38,7 @@ function Dashboard() {
             <br ></br>
             <button onClick={() => navigate("/notifications")}> Notifications </button>
             <br ></br>
+            <button onClick={checkendpoint}>Check</button>
             <button onClick={handleLogout}>Logout</button>
             
        </div>
