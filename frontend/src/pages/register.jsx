@@ -23,16 +23,19 @@ function Register() {
             navigate("/login", {
                 state: data
             })
-        }} catch (error) {
-            console.error("Registration failed:", error);
-            alert("Registration failed");
+        }else{
+            console.log(data)
+        }
+    } catch (error) {
+            console.log(error.response.data);
+           
         }
         }
     
     return (
-        <div>
+        <div className="auth-page">
             <h1>StockSwap Registration</h1>
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form className="auth-form register-form" onSubmit={handleSubmit(onSubmit)}>
                 <input type="text" placeholder="Business Name" {...register("businessName")} />
                 <p>{errors.businessName?.message}</p>
                 <input type="text" placeholder="Owner Name" {...register("ownerName")}/>

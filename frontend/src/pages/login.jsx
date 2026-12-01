@@ -23,8 +23,8 @@ function Login() {
 };
         
     return (
-        <div>
-            <form onSubmit={formsubmit}>
+        <div className="auth-page">
+            <form className="auth-form login-form" onSubmit={formsubmit}>
                 <input type="email" placeholder="Enter Business Email" required value={email} onChange={(e) => setEmail(e.target.value)}/>
                 <br/><br/>
                 <input type="password" placeholder="Enter Password" required value={password} onChange={(e) => setPassword(e.target.value)}/>

@@ -1,23 +1,58 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import API from "../../components/FormSchema/api";
+import { useEffect, useState } from "react";
 function AdminDashboard() {
-    const location = useLocation();
-    const navigate = useNavigate();
-    const data = location.state;
-    function handleLogout() {
-        alert("Admin logged out successfully");
-        navigate("/admin/login");
-    }
+    const [userdata, setUserdata] = useState([])
+    useEffect(() =>{
+        const getdata = async() => {
+            try{
+                const response = await API.get("/api/users/getusers")
+                if(response.data.success === true){
+                    setUserdata(response.data.data)
+                }else{
+                    console.log(response.data.message)
+                }
+            }catch(error){
+                console.log(error.response.data)
+            }
+        }
+        getdata();
+    }, [])
+
     return (
         <div>
             <h1>Admin Dashboard</h1>
-            <p>Welcome</p>
-            <p>Email: {data?.email}</p>
+            
+            
             <h2>Admin Modules</h2>
             <button onClick={() => navigate("/admin/businesses")}>Manage Businesses</button>
             <button onClick={() => navigate("/admin/verification")}>Business Verification</button>
             <button onClick={() => navigate("/admin/products")}>Manage Products</button>
             <button onClick={() => navigate("/admin/orders")}>Manage Orders</button>
-            <button onClick={handleLogout}>Logout</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>User ID</th>
+                        <th>Business Name</th>
+                        <th>Owner Name</th> 
+                        <th>Email</th>
+                        <th>Phone</th>                   </tr>
+                </thead>
+                <tbody>
+                    {userdata.map((user, index) =>(
+                        <tr key = {user._id}>
+                            <td>{index + 1}</td>
+                            <td>{user._id}</td>
+                            <td>{user.businessName}</td>
+                            <td>{user.ownerName}</td>
+                            <td>{user.email}</td>
+                            <td>{user.phone}</td>
+
+                        </tr>
+                        ))}
+                </tbody>
+            </table>
         </div>
     );
 }
