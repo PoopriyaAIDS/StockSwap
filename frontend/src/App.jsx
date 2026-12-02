@@ -14,6 +14,7 @@ import MyOrders from "./pages/user/myorder";
 import OrderTracking from "./pages/user/ordertracking";
 import Notifications from "./pages/user/notifications";
 import Home from "./pages/Home";
+import Details from "./pages/admin/userDetails";
 function App() {
     return (
         <BrowserRouter>
@@ -33,6 +34,7 @@ function App() {
                 <Route path="/orders" element={<MyOrders />} />
                 <Route path="/order-tracking" element={<OrderTracking />} />
                 <Route path="/notifications" element={<Notifications />} />
+                <Route path = "/admin/userDetails" element={<Details/>}/>
             </Routes>
         </BrowserRouter>
     );

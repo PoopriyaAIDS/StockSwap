@@ -1,5 +1,8 @@
 const user = require("../model/user");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken")
+const dotenv= require("dotenv")
+dotenv.config()
 const registerUser = async(req, res) => {
     try {
         const {businessName, ownerName, email, phone, password, address} = req.body
@@ -71,15 +74,15 @@ const getusers = async(req, res) => {
 const loginUser = async(req, res) => {
     try {
         const {email, password} = req.body;
-        const user = await User.findOne({email});
-        if(!user){
+        const userdata = await user.findOne({email});
+        if(!userdata){
             return res.status(404).json({
                 success: false,
                 message: "User not found"
             });
         }
         const validpassword = await bcrypt.compare(
-            password, user.password
+            password, userdata.password
         )
         if(!validpassword){
             return res.status(400).json({
@@ -87,15 +90,23 @@ const loginUser = async(req, res) => {
                 message: "Password Incorrect"
             });
         }
+        const token = jwt.sign({
+            id: user._id,
+            role: "user"
+        },
+    process.env.JWT_SECRET,{
+        expiresIn: "1d"
+    })
         res.status(200).json({
             success: true,
             message: "login successfull",
+            token: token,
             user: {
-                id: user.id,
-                businessName: user.businessName,
-                ownerName: user.ownerName,
-                email: user.email,
-                phone: user.phone
+                id: userdata.id,
+                businessName: userdata.businessName,
+                ownerName: userdata.ownerName,
+                email: userdata.email,
+                phone: userdata.phone
             }
         });
     }catch(error){
