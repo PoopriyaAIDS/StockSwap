@@ -34,6 +34,10 @@ const userSchema = new mongoose.Schema({
         required:true,
         trim:true,
         minlength:[10, "Address must contain 10 or more character"]
+    },
+    role: {
+        type: String,
+        default: "user"
     }
     
 })
