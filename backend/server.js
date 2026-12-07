@@ -5,13 +5,14 @@ const dotenv = require("dotenv")
 dotenv.config()
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
-const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const productRoutes = require("./routes/productRoutes")
 const purchaseRequestRoutes = require("./routes/requestRoutes");
+const errormiddleware = require("./middleware/errorhandlingmiddleware")
+const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
 connectDB()
 const allowedorigins = [
-    " http://localhost:5173",
+    "http://localhost:5173",
 ]
 const corsOptions = {
     origin: function(origin, callback){
@@ -24,17 +25,18 @@ const corsOptions = {
         }
     },
     methods: ["GET", "PUT", "POST", "DELETE", "PATCH"],
-    allowedHeader : ["Content-type", "Authorization"]
+    allowedHeaders : ["Content-type", "Authorization"]
 }
 
 
 app.use(cors(corsOptions))
 app.use(express.json())
-app.use("/api/users", userRoutes)
-app.use("/api/auth", authRoutes)
-app.use(errormiddleware)
-app.use("/api/products/", productRoutes)
+app.use(limiter)
+app.use("/api/users",userRoutes)
+app.use("/api/auth",authRoutes)
+app.use("/api/products", productRoutes)
 app.use("/api/purchase-requests", purchaseRequestRoutes);
+app.use(errormiddleware)
 app.get("/api/get", (req, res) => {
     res.status(200).json({
         success: true,
