@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 function Details() {
     const navigate = useNavigate();
     const [userdata, setUserdata] = useState([])
-    useEffect(() =>{
+    
         const getdata = async() => {
             try{
                 const token = localStorage.getItem("token")
@@ -21,11 +21,16 @@ function Details() {
             }catch(error){
                 console.log(error.response.data)
             }
-        }
-        getdata();
-    }, [])
+        };
+        useEffect(() => {
+            getdata();
+        },[])
+        
+   
 
     return (
+        <>
+        {userdata.length>0 ? (
         <div>
             <h1>Admin Dashboard</h1>
             
@@ -43,7 +48,8 @@ function Details() {
                         <th>Business Name</th>
                         <th>Owner Name</th> 
                         <th>Email</th>
-                        <th>Phone</th>                   </tr>
+                        <th>Phone</th>  
+                        <th>Delete</th>                 </tr>
                 </thead>
                 <tbody>
                     {userdata.map((user, index) =>(
@@ -54,12 +60,21 @@ function Details() {
                             <td>{user.ownerName}</td>
                             <td>{user.email}</td>
                             <td>{user.phone}</td>
+                            <td>
+                                <button onClick={() => 
+                                    handledelete(user._id)}>Delete</button>
+                                
+                            </td>
 
                         </tr>
                         ))}
                 </tbody>
             </table>
         </div>
+        ):(
+            <div>No user data to display</div>
+        )}
+        </>
     );
 }
 export default Details;

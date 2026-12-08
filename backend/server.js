@@ -13,6 +13,7 @@ const app = express()
 connectDB()
 const allowedorigins = [
     "http://localhost:5173",
+    "stock-swap-rwz4.vercel.app"
 ]
 const corsOptions = {
     origin: function(origin, callback){
