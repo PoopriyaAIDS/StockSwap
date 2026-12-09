@@ -1,4 +1,4 @@
-import API from "../../components/FormSchema/api";
+import API from "../../components/api";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 function Details() {

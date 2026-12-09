@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import API from "../../components/FormSchema/api";
+import API from "../../components/api";
 function Dashboard() {
     const navigate = useNavigate();
     const location = useLocation();

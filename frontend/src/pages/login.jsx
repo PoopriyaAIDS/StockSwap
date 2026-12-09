@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import "../App.css";
-import API from "../components/FormSchema/api";
+import API from "../components/api";
 import { jwtDecode } from "jwt-decode";
 function Login() {
     //const [email, setEmail] = useState("");

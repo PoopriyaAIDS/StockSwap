@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import API from "../../components/FormSchema/api";
+import API from "../../components/api";
 function AddProduct() {
     const navigate = useNavigate();
     const { register, handleSubmit } = useForm();

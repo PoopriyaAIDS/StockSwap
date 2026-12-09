@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema } from "../components/FormSchema/registerschema";
 import { useNavigate } from "react-router-dom";
-import API from "../components/FormSchema/api";
+import API from "../components/api";
 import "../App.css";
 function Register() {
     const navigate = useNavigate();

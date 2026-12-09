@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import API from "../../components/FormSchema/api";
+import API from "../../components/api";
 import { useState, useEffect } from "react";
 function MyProducts() {
     const navigate = useNavigate();
