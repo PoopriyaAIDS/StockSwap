@@ -1,5 +1,5 @@
 import axios from "axios"
 const API = axios.create({
-    baseURL:"http://localhost:5000"
+    baseURL:"https://stock-swap-62o1.vercel.app/"
 })
 export default API;
