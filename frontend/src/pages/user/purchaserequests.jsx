@@ -11,7 +11,7 @@ function PurchaseRequests() {
             alert("Request Submitted");
         }catch(error){
             console.log(error);
-            alert("Purchase request failed");
+            alert("Purchase request failed.");
         }
     }
     return (
